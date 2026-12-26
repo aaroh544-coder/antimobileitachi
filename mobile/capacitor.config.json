@@ -1,0 +1,19 @@
+{
+  "appId": "com.itachi.mobile",
+  "appName": "ITACHI",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#0d0f11",
+      "launchAutoHide": true
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0d0f11"
+    }
+  }
+}

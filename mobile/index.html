@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+  <meta name="theme-color" content="#0d0f11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ITACHI">
+  <title>ITACHI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-state="idle" data-eye="aperture">
+  <div id="signal-line" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <button id="aperture-btn" class="aperture-wrap" type="button" aria-label="ITACHI status — tap to speak or open Ask">
+        <svg id="aperture" viewBox="0 0 64 64" width="38" height="38" aria-hidden="true">
+          <g class="ring-outer" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M32 8 A24 24 0 0 1 48 15 L37.5 26.5" transform="rotate(0 32 32)"/>
+            <path d="M32 8 A24 24 0 0 1 48 15 L37.5 26.5" transform="rotate(40 32 32)"/>
+            <path d="M32 8 A24 24 0 0 1 48 15 L37.5 26.5" transform="rotate(80 32 32)"/>
+            <path d="M32 8 A24 24 0 0 1 48 15 L37.5 26.5" transform="rotate(120 32 32)"/>
+            <path d="M32 8 A24 24 0 0 1 48 15 L37.5 26.5" transform="rotate(160 32 32)"/>
+            <path d="M32 8 A24 24 0 0 1 48 15 L37.5 26.5" transform="rotate(200 32 32)"/>
+            <path d="M32 8 A24 24 0 0 1 48 15 L37.5 26.5" transform="rotate(240 32 32)"/>
+            <path d="M32 8 A24 24 0 0 1 48 15 L37.5 26.5" transform="rotate(280 32 32)"/>
+            <path d="M32 8 A24 24 0 0 1 48 15 L37.5 26.5" transform="rotate(320 32 32)"/>
+          </g>
+          <g class="ring-inner" fill="none" stroke-width="1.6">
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(0 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(30 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(60 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(90 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(120 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(150 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(180 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(210 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(240 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(270 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(300 32 32)"/>
+            <line x1="32" y1="15" x2="32" y2="22" transform="rotate(330 32 32)"/>
+          </g>
+          <circle class="core" cx="32" cy="32" r="4.2"/>
+        </svg>
+        <div class="brand-meta">
+          <span class="brand">ITACHI</span>
+          <span id="status-line" role="status" aria-live="polite">Ready</span>
+        </div>
+      </button>
+
+      <div class="topbar-actions">
+        <button id="stop-btn" class="ghost-btn" type="button" aria-label="Emergency stop" title="Emergency stop">Stop</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- TODAY / BRIEFING VIEW -->
+      <section id="view-today" class="view is-active" aria-label="Today's plan">
+        <p id="today-meta" class="meta-line"></p>
+        <h1 id="lead-title" class="lead">Nothing pressing.</h1>
+        <p id="lead-why" class="sub"></p>
+        <div id="lead-actions" class="lead-actions"></div>
+
+        <div id="pc-banner" class="notice-row" hidden>
+          <span id="pc-status"></span>
+          <button id="pc-sync-btn" class="text-btn signal" type="button">Sync</button>
+        </div>
+
+        <section id="issues-block" class="section-block" hidden>
+          <h2>Needs attention</h2>
+          <ul id="issues-list" class="clean-list"></ul>
+        </section>
+
+        <section id="next-block" class="section-block">
+          <div class="section-head">
+            <h2>Next</h2>
+            <span id="open-count" class="tabular dim"></span>
+          </div>
+          <ol id="next-list" class="clean-list"></ol>
+          <p id="next-empty" class="empty-note">Add a task below, or try “remind me to edit video tomorrow 5 pm”.</p>
+        </section>
+
+        <section id="waiting-block" class="section-block" hidden>
+          <h2>Waiting for PC sync</h2>
+          <ul id="waiting-list" class="clean-list"></ul>
+        </section>
+      </section>
+
+      <!-- ASK / ASSISTANT VIEW -->
+      <section id="view-ask" class="view" aria-label="Talk or type to ITACHI" hidden>
+        <div id="chat-head" class="section-head">
+          <h2>Assistant</h2>
+          <span id="ai-mode-label" class="dim small">Offline fast-path</span>
+        </div>
+
+        <div id="chat-log" class="chat-log" role="log" aria-live="polite"></div>
+
+        <div id="quick-prompts" class="quick-prompts" aria-label="Suggestions">
+          <button type="button" class="chip" data-prompt="aaj ka plan">Aaj ka plan</button>
+          <button type="button" class="chip" data-prompt="what time is it">Time</button>
+          <button type="button" class="chip" data-prompt="any issues">Issues</button>
+          <button type="button" class="chip" data-prompt="help">Commands</button>
+        </div>
+      </section>
+
+      <!-- MEMORY & TASKS VIEW -->
+      <section id="view-memory" class="view" aria-label="Tasks and memory" hidden>
+        <div class="segmented" role="tablist" aria-label="Memory sections">
+          <button type="button" class="seg is-active" role="tab" data-mem-tab="tasks" aria-selected="true">Tasks</button>
+          <button type="button" class="seg" role="tab" data-mem-tab="notes" aria-selected="false">Notes</button>
+          <button type="button" class="seg" role="tab" data-mem-tab="history" aria-selected="false">History</button>
+        </div>
+
+        <div class="search-row">
+          <input id="mem-search" type="search" placeholder="Search tasks, notes, or actions…" autocomplete="off">
+        </div>
+
+        <div id="mem-tasks-pane">
+          <ul id="all-tasks-list" class="clean-list"></ul>
+          <p id="all-tasks-empty" class="empty-note" hidden>No tasks yet.</p>
+        </div>
+
+        <div id="mem-notes-pane" hidden>
+          <ul id="all-notes-list" class="clean-list"></ul>
+          <p id="all-notes-empty" class="empty-note" hidden>Say “remember that…” to save something.</p>
+        </div>
+
+        <div id="mem-history-pane" hidden>
+          <div class="integrity-row">
+            <span id="ledger-status" class="small dim">Hash chain unchecked.</span>
+            <button id="verify-ledger-btn" class="text-btn signal" type="button">Verify</button>
+          </div>
+          <ul id="ledger-list" class="clean-list"></ul>
+          <p id="ledger-empty" class="empty-note" hidden>No recorded actions yet.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="view-settings" class="view" aria-label="Settings" hidden>
+        <h2>AI brain</h2>
+        <p class="setting-hint">Keys stay on this phone and are sent only to the provider you select. Leave on Offline only for instant local commands.</p>
+
+        <label class="field">
+          <span>Provider</span>
+          <select id="set-provider">
+            <option value="none">Offline only (no key)</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="openai">OpenAI (ChatGPT)</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="groq">Groq</option>
+            <option value="anthropic">Anthropic (Claude)</option>
+            <option value="custom">Custom OpenAI URL (Ollama / LM Studio)</option>
+          </select>
+        </label>
+
+        <div id="ai-fields" hidden>
+          <label class="field">
+            <span>API key</span>
+            <input id="set-api-key" type="password" autocomplete="off" placeholder="Paste key…">
+          </label>
+          <label class="field">
+            <span>Model</span>
+            <input id="set-model" type="text" autocomplete="off" placeholder="Default for provider">
+          </label>
+          <label class="field" id="base-url-field" hidden>
+            <span>Base URL</span>
+            <input id="set-base-url" type="url" autocomplete="off" placeholder="http://localhost:11434/v1">
+          </label>
+          <div class="inline-actions">
+            <button id="test-ai-btn" class="text-btn signal" type="button">Test connection</button>
+            <span id="test-ai-result" class="small dim"></span>
+          </div>
+        </div>
+
+        <h2 class="mt">Voice &amp; feel</h2>
+        <label class="field">
+          <span>Language</span>
+          <select id="set-language">
+            <option value="en-IN">English / Hinglish (India)</option>
+            <option value="hi-IN">Hindi (हिन्दी)</option>
+            <option value="en-US">English (US)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Deep thinking style</span>
+          <select id="set-eye">
+            <option value="aperture">Aperture (signal blue)</option>
+            <option value="focus">Deep focus (original gold)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Address me as (optional)</span>
+          <input id="set-address" type="text" maxlength="20" placeholder="Leave blank or e.g. Sir">
+        </label>
+
+        <label class="toggle-row">
+          <span>Spoken replies</span>
+          <input id="set-voice-out" type="checkbox">
+        </label>
+        <label class="toggle-row">
+          <span>UI sound cues</span>
+          <input id="set-sounds" type="checkbox">
+        </label>
+        <label class="toggle-row">
+          <span>Less motion</span>
+          <input id="set-motion" type="checkbox">
+        </label>
+
+        <h2 class="mt">PC sync (optional)</h2>
+        <p class="setting-hint">End-to-end encrypted link to a Windows ITACHI desktop via your Cloudflare node. Leave empty to use this phone standalone.</p>
+        <label class="field">
+          <span>Node URL</span>
+          <input id="set-cloud-url" type="url" autocomplete="off" placeholder="https://itachi-node.yourname.workers.dev">
+        </label>
+        <label class="field">
+          <span>Pairing key (43 chars)</span>
+          <input id="set-cloud-key" type="password" autocomplete="off" placeholder="Scan pairing link or paste key">
+        </label>
+        <div class="inline-actions">
+          <button id="sync-now-btn" class="text-btn signal" type="button">Sync now</button>
+          <span id="sync-result" class="small dim"></span>
+        </div>
+
+        <h2 class="mt">Data &amp; safety</h2>
+        <div class="data-actions">
+          <button id="export-btn" class="text-btn" type="button">Export JSON backup</button>
+          <label class="text-btn file-label">
+            Import backup
+            <input id="import-input" type="file" accept="application/json,.json" hidden>
+          </label>
+          <button id="clear-chat-btn" class="text-btn" type="button">Clear chat</button>
+          <button id="wipe-btn" class="text-btn warn" type="button">Erase all local data</button>
+        </div>
+        <p class="setting-hint mt">MIT-licensed source · Local-first · Original Aperture &amp; Deep Focus visuals (see NOTICE.md).</p>
+      </section>
+    </main>
+
+    <!-- GUARDIAN APPROVAL BAR -->
+    <div id="guardian" class="guardian" role="alertdialog" aria-modal="false" aria-labelledby="guardian-title" hidden>
+      <p id="guardian-title" class="guardian-title"></p>
+      <p id="guardian-why" class="small dim"></p>
+      <div class="guardian-actions">
+        <button id="guardian-yes" class="text-btn warn" type="button">Allow</button>
+        <button id="guardian-no" class="text-btn" type="button">Cancel</button>
+      </div>
+    </div>
+
+    <!-- STICKY COMPOSER (Today & Ask) -->
+    <form id="composer" class="composer" autocomplete="off">
+      <div class="composer-row">
+        <button id="mic-btn" class="icon-btn" type="button" aria-label="Talk to ITACHI">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="3" width="6" height="11" rx="3"/>
+            <path d="M5 11a7 7 0 0 0 14 0"/>
+            <line x1="12" y1="18" x2="12" y2="21"/>
+          </svg>
+        </button>
+        <input id="input" type="text" maxlength="500" enterkeyhint="send" placeholder="Talk or type… (EN / HI / Hinglish)" aria-label="Message or task">
+        <button id="send-btn" class="send-btn" type="submit">Go</button>
+      </div>
+      <div class="composer-modes" role="radiogroup" aria-label="Input kind">
+        <label><input type="radio" name="mode" value="auto" checked><span>Auto</span></label>
+        <label><input type="radio" name="mode" value="task"><span>Task</span></label>
+        <label><input type="radio" name="mode" value="note"><span>Remember</span></label>
+      </div>
+    </form>
+
+    <!-- BOTTOM NAV -->
+    <nav class="tabbar" aria-label="Main navigation">
+      <button type="button" class="tab is-active" data-tab="today" aria-current="page">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+        <span>Today</span>
+      </button>
+      <button type="button" class="tab" data-tab="ask">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 6h16v10H9l-5 4z"/></svg>
+        <span>Ask</span>
+      </button>
+      <button type="button" class="tab" data-tab="memory">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>
+        <span>Memory</span>
+      </button>
+      <button type="button" class="tab" data-tab="settings">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
