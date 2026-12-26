@@ -1,6 +1,6 @@
 {
   "name": "itachi-mobile",
-  "version": "0.9.0-mobile.1",
+  "version": "0.9.0-mobile.2",
   "private": true,
   "description": "Standalone mobile-first ITACHI PWA with native Android/iOS packaging via Capacitor.",
   "type": "module",

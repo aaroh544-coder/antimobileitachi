@@ -1,6 +1,6 @@
 // Keeps the mobile app shell available completely offline.
 // User data, API keys, and encrypted PC pairing secrets live in page storage, never in this cache.
-const VERSION = "itachi-mobile-v1";
+const VERSION = "itachi-mobile-v2";
 const SHELL = [
   "./",
   "./index.html",

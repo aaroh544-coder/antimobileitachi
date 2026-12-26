@@ -563,7 +563,8 @@ async function handleInput(rawText, mode = "auto") {
     reply(out.text, { meta, state: out.actions?.some(a => a.ok) ? "done" : "idle", cue: out.actions?.some(a => a.ok) ? "done" : "heard" });
   } catch (err) {
     setState("idle", "Ready");
-    reply(`Couldn't reach AI: ${err?.message || "Network error"}. Local data is unchanged.`, { meta: "Error", cue: "warn" });
+    const reason = String(err?.message || "Network error").replace(/\.+$/, "");
+    reply(`Couldn't reach AI: ${reason}. Local data is unchanged.`, { meta: "Error", cue: "warn" });
   }
 }
 
@@ -790,7 +791,10 @@ $("set-cloud-key").onchange = () => store.saveSettings({ cloudKey: $("set-cloud-
 
 $("test-ai-btn").onclick = async () => {
   $("test-ai-result").textContent = "Testing…";
-  const res = await testAiConnection(store.settings);
+  const res = await testAiConnection(store.settings, (resolved) => {
+    store.saveSettings({ model: resolved });
+    $("set-model").value = resolved;
+  });
   $("test-ai-result").textContent = res.message;
   $("test-ai-result").className = `small ${res.ok ? "green" : "warn"}`;
 };

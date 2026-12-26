@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { parseWhen, routeIntent, formatDue } from "../mobile/js/intents.js";
 import { open } from "../mobile/js/box.js";
+import { PROVIDERS, extractErrorMessage, pickBestModel } from "../mobile/js/ai.js";
 
 // English, Hindi & Hinglish fast-path intent routing
 assert.equal(routeIntent("add task: edit video tomorrow 5 pm")?.name, "task.add");
@@ -60,5 +61,37 @@ assert.deepEqual(opened, { kind: "task", text: "Sync test" });
 
 // Tampered AAD must fail decryption
 await assert.rejects(() => box.unseal("inbox:wrong", sealed));
+
+// Gemini provider defaults & error/model handling
+assert.equal(PROVIDERS.gemini.defaultModel, "gemini-flash-latest");
+
+const geminiArrErr = extractErrorMessage(
+  "gemini",
+  404,
+  JSON.stringify([{ error: { message: "models/gemini-2.5-flash is not found for API key AIzaSySecretKey123456" } }])
+);
+assert.ok(geminiArrErr.includes("Google Gemini didn't recognize that model"));
+assert.ok(geminiArrErr.includes("not found"));
+assert.ok(!geminiArrErr.includes("AIzaSySecretKey123456"), "API key must be redacted");
+
+const picked = pickBestModel("gemini", {
+  data: [
+    { id: "models/text-embedding-004" },
+    { id: "models/gemini-3.5-flash-lite" },
+    { id: "models/gemini-flash-latest" },
+    { id: "models/imagen-3.0" }
+  ]
+});
+assert.equal(picked.best, "gemini-flash-latest");
+assert.ok(!picked.models.includes("text-embedding-004"));
+assert.ok(!picked.models.includes("imagen-3.0"));
+
+const pickedLite = pickBestModel("gemini", {
+  data: [
+    { id: "models/gemini-2.5-flash-tts" },
+    { id: "models/gemini-3.5-flash-lite" }
+  ]
+});
+assert.equal(pickedLite.best, "gemini-3.5-flash-lite");
 
 console.log("All mobile unit tests passed.");

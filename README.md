@@ -8,7 +8,7 @@
 ![.NET 10 Cross-Platform](https://img.shields.io/badge/Itachi.Core-.NET%2010%20cross--platform-512BD4)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-### [Download Android APK (v0.9.0-mobile.1)](https://github.com/aaroh544-coder/antimobileitachi/releases/latest)
+### [Download Android APK (v0.9.0-mobile.2)](https://github.com/aaroh544-coder/antimobileitachi/releases/latest)
 
 </div>
 
