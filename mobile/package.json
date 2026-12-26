@@ -2,14 +2,21 @@
   "name": "itachi-mobile",
   "version": "0.9.0-mobile.1",
   "private": true,
-  "description": "Standalone mobile-first ITACHI PWA with optional native Android/iOS packaging via Capacitor.",
+  "description": "Standalone mobile-first ITACHI PWA with native Android/iOS packaging via Capacitor.",
   "type": "module",
   "scripts": {
     "serve": "node serve.mjs",
-    "cap:add:android": "npx @capacitor/cli add android",
-    "cap:add:ios": "npx @capacitor/cli add ios",
-    "cap:sync": "npx @capacitor/cli sync",
-    "cap:open:android": "npx @capacitor/cli open android",
-    "cap:open:ios": "npx @capacitor/cli open ios"
+    "prepare:www": "node prepare-www.mjs",
+    "cap:add:android": "node prepare-www.mjs && npx cap add android",
+    "cap:add:ios": "node prepare-www.mjs && npx cap add ios",
+    "cap:sync": "node prepare-www.mjs && npx cap sync",
+    "build:apk": "node prepare-www.mjs && npx cap sync android && cd android && ./gradlew assembleDebug",
+    "cap:open:android": "npx cap open android",
+    "cap:open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/cli": "7.6.11",
+    "@capacitor/core": "7.6.11"
   }
 }

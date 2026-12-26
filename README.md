@@ -8,9 +8,11 @@
 ![.NET 10 Cross-Platform](https://img.shields.io/badge/Itachi.Core-.NET%2010%20cross--platform-512BD4)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
+### [Download Android APK (v0.9.0-mobile.1)](https://github.com/aaroh544-coder/antimobileitachi/releases/latest)
+
 </div>
 
-ITACHI Mobile adapts the desktop ITACHI assistant to run **standalone on phones** (Android & iOS) as an installable offline-first Progressive Web App, with optional **Bring-Your-Own-AI** keys, optional **end-to-end encrypted PC sync**, Capacitor packaging config for native builds, and a cross-platform `Itachi.Core` (`net10.0`) library.
+ITACHI Mobile adapts the desktop ITACHI assistant to run **standalone on phones** (Android APK & installable iOS/Android PWA), with optional **Bring-Your-Own-AI** keys, optional **end-to-end encrypted PC sync**, Capacitor packaging, and a cross-platform `Itachi.Core` (`net10.0`) library.
 
 > Based on the unofficial open-source fan project ITACHI. Please read [NOTICE.md](NOTICE.md) regarding the name and third-party notices.
 
